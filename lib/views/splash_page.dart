@@ -1,4 +1,7 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
+import 'package:new_app/controller/dashboard_controller.dart';
 import 'package:new_app/res/constants/constants.dart';
 import 'package:new_app/res/routes/route_name.dart';
 import 'package:velocity_x/velocity_x.dart';
@@ -11,6 +14,49 @@ class SplashPage extends StatefulWidget {
 }
 
 class _SplashPageState extends State<SplashPage> {
+  final box = GetStorage();
+  
+
+  @override
+  void initState() {
+    super.initState();
+
+    checkOnboardingAndAuth();
+    // Future.delayed(const Duration(seconds: 3), () {
+    //   Get.offAllNamed(RouteName.onboarding);
+    // });
+  }
+
+  void checkOnboardingAndAuth() async {
+    await Future.delayed(const Duration(seconds: 3));
+
+    bool onboardingDone = box.read('onboardingDone') ?? false;
+
+    // If onboarding not completed
+    if (!onboardingDone) {
+      Get.offAllNamed(RouteName.onboarding);
+      return;
+    }
+
+    // Check Firebase authentication
+    FirebaseAuth.instance.authStateChanges().listen((User? user) {
+      if (user != null) {
+
+        // Logged in -> dashboard
+        Get.offAllNamed(RouteName.dashboard);
+      } else {
+        // Not logged in -> login page
+        Get.offAllNamed(RouteName.login);
+      }
+    });
+
+    // if(onboardingDone){
+    //   Get.offAllNamed(RouteName.login); // Already seen onboarding
+    // }else{
+    //   Get.offAllNamed(RouteName.onboarding); // First time
+    // }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -25,10 +71,7 @@ class _SplashPageState extends State<SplashPage> {
               duration: const Duration(seconds: 2),
               curve: Curves.easeOut,
               builder: (context, value, child) {
-                return Transform.scale(
-                  scale: value,
-                  child: child,
-                );
+                return Transform.scale(scale: value, child: child);
               },
               child: Image.asset(AppAssets.logo, width: 140),
             ),
@@ -52,14 +95,5 @@ class _SplashPageState extends State<SplashPage> {
         ),
       ),
     );
-  }
-
-  @override
-  void initState() {
-    super.initState();
-
-    Future.delayed(const Duration(seconds: 3), () {
-      Get.offAllNamed(RouteName.onboarding);
-    });
   }
 }

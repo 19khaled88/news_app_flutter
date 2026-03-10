@@ -1,8 +1,9 @@
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:new_app/controller/home_controller.dart';
 import 'package:new_app/res/constants/color.dart';
 import 'package:new_app/res/constants/constants.dart';
+import 'package:new_app/widgets/drawer_widget.dart';
+import 'package:new_app/widgets/news_card.dart';
 import 'package:velocity_x/velocity_x.dart';
 
 class HomePage extends GetView<HomeController> {
@@ -18,12 +19,19 @@ class HomePage extends GetView<HomeController> {
       AppString.travel,
     ];
 
+    HomeController controller = Get.put(HomeController());
+
     return Scaffold(
       backgroundColor: AppColors.white,
-      drawer: const Drawer(),
+      drawer: const DrawerWidget(),
       appBar: AppBar(
         actions: [
-          IconButton(onPressed: () {}, icon: const Icon(Icons.search_sharp)),
+          IconButton(
+            onPressed: () {
+              controller.goToSearchView();
+            },
+            icon: const Icon(Icons.search_sharp),
+          ),
           IconButton(
             onPressed: () {},
             icon: const Icon(Icons.notification_add_outlined),
@@ -239,7 +247,9 @@ class HomePage extends GetView<HomeController> {
                 const Spacer(),
 
                 TextButton(
-                  onPressed: () {},
+                  onPressed: () {
+                    controller.goToViewAll();
+                  },
                   child: Text(
                     AppString.viewAll,
                     style: AppStyles.regular(AppColors.primaryText, size: 14),
@@ -255,112 +265,11 @@ class HomePage extends GetView<HomeController> {
               shrinkWrap: true,
               itemCount: 20,
               itemBuilder: (BuildContext context, int index) {
-                return Container(
-                  // height: 120,
-                  // color: Vx.randomPrimaryColor,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 8,
-                  ),
-                  margin: const EdgeInsets.only(bottom: 8),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(12),
-                    color: Colors.grey.shade200,
-                  ),
-                  child: Column(
-                    children: [
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Expanded(
-                            flex: 2,
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  "Margot Robbie had a good reason to the birds"
-                                      .allWordsCapitilize(),
-                                  style: AppStyles.bold(
-                                    AppColors.primaryText,
-                                    size: 12,
-                                  ),
-                                ),
-                                10.heightBox,
-                                VxBox(
-                                      child: Obx(
-                                        () => Text(
-                                          categoryList[controller
-                                                  .currentSelectedCategoryIndex]
-                                              .capitalized,
-                                          style: AppStyles.regular(
-                                            const Color.fromARGB(
-                                              255,
-                                              82,
-                                              81,
-                                              81,
-                                            ),
-                                            size: 12,
-                                          ),
-                                        ),
-                                      ),
-                                    )
-                                    .color(Colors.grey.shade400)
-                                    .padding(
-                                      const EdgeInsets.symmetric(
-                                        horizontal: 10,
-                                        vertical: 2,
-                                      ),
-                                    )
-                                    .roundedSM
-                                    .make(),
-                              ],
-                            ),
-                          ),
-                          10.widthBox,
-                          Expanded(
-                            child: VxBox().black.size(80, 80).roundedSM.make(),
-                          ),
-                        ],
-                      ),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Row(
-                            children: [
-                              const Icon(
-                                Icons.access_time,
-                                size: 14,
-                                color: Colors.grey,
-                              ),
-                              5.widthBox,
-                              Text(
-                                "20 April 25",
-                                style: AppStyles.regular(Colors.grey, size: 12),
-                              ),
-                            ],
-                          ),
-                          Row(
-                            children: [
-                              const Icon(
-                                Icons.favorite,
-                                color: AppColors.white,
-                                size: 14,
-                              ),
-                              4.widthBox,
-                              Text(
-                                "255",
-                                style: AppStyles.regular(
-                                  AppColors.white,
-                                  size: 12,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
+                return GestureDetector(
+                  onTap: () {
+                    controller.navigateToNewsDetails();
+                  },
+                  child: const NewsCard(),
                 );
               },
             ),

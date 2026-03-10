@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:new_app/controller/onboarding_controller.dart';
 import 'package:new_app/res/constants/color.dart';

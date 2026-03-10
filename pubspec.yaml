@@ -37,6 +37,18 @@ dependencies:
   velocity_x: ^4.3.1
   get: ^4.6.6
   get_storage: ^2.1.1
+  firebase_core: ^4.4.0
+  firebase_auth: ^6.1.4
+  google_sign_in: ^7.2.0
+  url_launcher: ^6.3.1
+  cached_network_image: ^3.4.1
+  image_picker: ^1.1.2  # For picking images and videos
+  video_player: ^2.9.1  # For previewing selected videos
+  firebase_storage: ^13.0.6 # If uploading to Firebase
+  http: ^1.2.1
+  youtube_player_flutter: ^9.1.1
+  intl: ^0.20.2
+  cloud_firestore: ^6.1.1
 
 dev_dependencies:
   flutter_test:
@@ -48,6 +60,8 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
+
+  flutter_launcher_icons: ^0.13.1 # Check for the latest version
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -100,3 +114,12 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
+
+
+
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "assets/images/flutter_app_logo.png"
+  adaptive_icon_background: "#ffffff" # Optional: for Android background
+  # adaptive_icon_foreground: "assets/images/app_logo_foreground.png" # Optional

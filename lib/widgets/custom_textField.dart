@@ -1,18 +1,19 @@
-import 'package:flutter/material.dart';
 import 'package:new_app/res/constants/color.dart';
 import 'package:new_app/res/constants/constants.dart';
 import 'package:velocity_x/velocity_x.dart';
 
 class CustomTextField extends StatefulWidget {
   final String hint;
-  final String label;
+  final String? label;
   final bool? isPassword;
+  final TextEditingController? controller;
 
   const CustomTextField({
     super.key,
     required this.hint,
-    required this.label,
+    this.label,
     this.isPassword = false,
+    this.controller
   });
 
   @override
@@ -30,7 +31,9 @@ class _CustomTextFieldState extends State<CustomTextField> {
 
   @override
   Widget build(BuildContext context) {
+
     return TextFormField(
+      controller: widget.controller,
       obscureText: showPassword,
       decoration: InputDecoration(
         suffixIcon: widget.isPassword == false
