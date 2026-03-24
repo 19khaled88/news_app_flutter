@@ -5,10 +5,26 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>New App</string>
+	<string>new_app</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
+
+    <!-- copied from google-service-info.plist key client_id-->
+    <string>1092969310189-9s3pol68o8m74ntrkgtvept88f6q3p13.apps.googleusercontent.com</string>
+    <!-- google sign-in section-->
+
+
 	<key>CFBundleIdentifier</key>
+    <array> 
+        <dict>
+            <key>CFBundleTypeRole</key>
+            <string>Editor</string>
+            <key>CFBundleURLSchemes</key>
+            <array>
+                <string>com.googleusercontent.apps.1092969310189-9s3pol68o8m74ntrkgtvept88f6q3p13</string>
+            </array>
+        </dict>
+    </array>
 	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>

@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:new_app/controller/authentication_controller.dart';
 import 'package:new_app/res/constants/color.dart';
@@ -29,20 +28,31 @@ class AuthenticationPage extends GetView<AuthenticationController> {
               style: AppStyles.regular(AppColors.secondaryText),
             ),
             Spacer(),
-            VxBox(
-                  child: Text(
-                    AppString.signInGoogle,
-                    style: AppStyles.regular(AppColors.white),
-                  ),
-                )
-                .width(context.screenWidth - 20)
-                .color(AppColors.google)
-                .padding(
-                  const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-                )
-                .rounded
-                .alignment(Alignment.center)
-                .make(),
+
+            Obx(
+              () => controller.isLoading.value
+                  ? const CircularProgressIndicator().centered().p16()
+                  : VxBox(
+                          child: Text(
+                            AppString.signInGoogle,
+                            style: AppStyles.regular(AppColors.white),
+                          ),
+                        )
+                        .width(context.screenWidth - 20)
+                        .color(AppColors.google)
+                        .padding(
+                          const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 10,
+                          ),
+                        )
+                        .rounded
+                        .alignment(Alignment.center)
+                        .make()
+                        .onTap(() {
+                          controller.loginWithGoogle();
+                        }),
+            ),
             10.heightBox,
             VxBox(
                   child: Text(
@@ -73,13 +83,13 @@ class AuthenticationPage extends GetView<AuthenticationController> {
                 },
                 style: TextButton.styleFrom(
                   backgroundColor: Colors.grey.shade300,
-                  foregroundColor:Colors.black ,
-                  
+                  foregroundColor: Colors.black,
+
                   padding: const EdgeInsets.symmetric(
                     horizontal: 20,
                     vertical: 12,
                   ),
-                  
+
                   textStyle: const TextStyle(
                     fontWeight: FontWeight.bold,
                     fontSize: 16,
