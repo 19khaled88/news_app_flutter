@@ -1,4 +1,6 @@
+
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
@@ -17,6 +19,9 @@ class AddPostController extends GetxController {
   // var selectedType = 'Politics'.obs; // default value
   var selectedDate = DateTime.now().obs;
   var isLoading = false.obs;
+
+  // store bytes for web/mobile compatibility
+  var webImage = Uint8List(0).obs;
   var selectedImagePath = ''.obs;
 
   final formKey = GlobalKey<FormState>(); // Optional but good practice
@@ -95,13 +100,13 @@ class AddPostController extends GetxController {
         Get.snackbar("Error", "Image upload failed");
         return;
       }
-      // 2.1 Generate doc reference first 
+      // 2.1 Generate doc reference first
       // this creates a reference with a unique ID without saving yet
       DocumentReference docRef = _firestore.collection('news_post').doc();
 
       // 3. Prepare post data
       Map<String, dynamic> postData = {
-        'id':docRef.id,
+        'id': docRef.id,
         'title': titleController.text.trim(),
         'category': selectedType.value,
         'date': selectedDate.value.toIso8601String(),
@@ -111,6 +116,7 @@ class AddPostController extends GetxController {
         'views': 0, // Professional counter initialization
         'likesCount': 0, // Professional counter initialization
         'likedBy': [], // Track user IDs who liked
+        'bookmarkedBy': [],
         'createdAt': FieldValue.serverTimestamp(), // Sort by newest
       };
 
@@ -125,7 +131,6 @@ class AddPostController extends GetxController {
       detailsController.clear();
       videoLinkController.clear();
 
-      
       selectedImagePath.value = '';
     } catch (e) {
       Get.snackbar("Error", e.toString());
@@ -137,8 +142,8 @@ class AddPostController extends GetxController {
   AddPostController();
 
   final _obj = ''.obs;
-  set obj(value) => this._obj.value = value;
-  get obj => this._obj.value;
+  set obj(value) => _obj.value = value;
+  String get obj => _obj.value;
 
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
@@ -181,8 +186,16 @@ class AddPostController extends GetxController {
 
   Future<void> pickImage() async {
     final XFile? image = await _picker.pickImage(source: ImageSource.gallery);
+
     if (image != null) {
-      selectedImagePath.value = image.path;
+      if (kIsWeb) {
+        // for Web: Read as Bytes
+        var f = await image.readAsBytes();
+        webImage.value = f;
+        selectedImagePath.value = image.path; // Just to trigger the UI logic
+      } else {
+        selectedImagePath.value = image.path;
+      }
     }
   }
 }

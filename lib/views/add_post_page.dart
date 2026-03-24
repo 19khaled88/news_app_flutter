@@ -24,7 +24,7 @@ class AddPostPage extends GetView<AddPostController> {
             // If the form is NOT valid, show a revolving/pending icon
 
             final _ = controller.refreshTrigger.value;
-            final _path = controller.selectedImagePath.value;
+            final path = controller.selectedImagePath.value;
             if (!controller.isFormValid) {
               return IconButton(
                 onPressed: () {
@@ -89,7 +89,7 @@ class AddPostPage extends GetView<AddPostController> {
 
                 return DropdownButtonFormField<String>(
                   isExpanded: true,
-                  value: controller.selectedType.value,
+                  initialValue: controller.selectedType.value,
                   items: controller.categoryList.map((String categoryName) {
                     return DropdownMenuItem(
                       value: categoryName,

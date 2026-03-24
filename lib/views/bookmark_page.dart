@@ -20,13 +20,14 @@ class BookmarkPage extends GetView<BookmarkController> {
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 12, vertical: 4),
         child: ListView.builder(
-          itemCount: 12,
+          itemCount: controller.bookmarkedList.length,
           itemBuilder: (BuildContext context, int index) {
+            final news = controller.bookmarkedList[index];
             return GestureDetector(
               onTap: () {
-                controller.navigateToNewsDetails();
+                controller.navigateToNewsDetails(news.id ?? '');
               },
-              child: NewsCard(),
+              child: NewsCard(news: news),
             );
           },
         ),

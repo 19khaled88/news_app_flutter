@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 import 'package:new_app/controller/home_controller.dart';
 import 'package:new_app/res/constants/color.dart';
 import 'package:new_app/res/constants/constants.dart';
@@ -11,14 +12,6 @@ class HomePage extends GetView<HomeController> {
 
   @override
   Widget build(BuildContext context) {
-    var categoryList = [
-      AppString.explore,
-      AppString.entertainment,
-      AppString.sports,
-      AppString.politics,
-      AppString.travel,
-    ];
-
     HomeController controller = Get.put(HomeController());
 
     return Scaffold(
@@ -51,7 +44,7 @@ class HomePage extends GetView<HomeController> {
                 child: Obx(
                   () => Row(
                     children: List.generate(
-                      categoryList.length,
+                      controller.categoryList.length,
                       (index) => Column(
                         children: [
                           TextButton(
@@ -59,7 +52,7 @@ class HomePage extends GetView<HomeController> {
                               controller.changeCurrentCategoryIndex(index);
                             },
                             child: Text(
-                              categoryList[index].capitalized,
+                              controller.categoryList[index].capitalized,
                               style: AppStyles.bold(
                                 index == controller.currentSelectedCategoryIndex
                                     ? AppColors.primaryButton
@@ -86,27 +79,50 @@ class HomePage extends GetView<HomeController> {
             ),
 
             10.heightBox,
-            VxSwiper.builder(
-              viewportFraction: 1.0,
-              itemCount: 3,
-              autoPlay: true,
-              onPageChanged: (index) {
-                controller.changeSwiperIndex(index);
-              },
-              itemBuilder: (context, index) {
-                return Stack(
-                  children: [
-                    Container(color: Vx.randomPrimaryColor),
-                    Positioned(
-                      top: 10,
-                      left: 10,
-                      child: Obx(
-                        () =>
+            Obx(() {
+              if (controller.swiperNews.isEmpty) {
+                return const SizedBox(
+                  height: 200,
+                  child: Center(child: CircularProgressIndicator()),
+                );
+              }
+
+              return VxSwiper.builder(
+                viewportFraction: 1.0,
+                itemCount: controller.swiperNews.length,
+                autoPlay: true,
+                onPageChanged: (index) {
+                  controller.changeSwiperIndex(index);
+                },
+                itemBuilder: (context, index) {
+                  final news = controller.swiperNews[index];
+
+                  return Stack(
+                    children: [
+                      // Image
+                      Positioned.fill(
+                        child: Image.network(
+                          news.image,
+                          fit: BoxFit.cover,
+                          errorBuilder: (context, error, stackTrace) {
+                            return Container(color: Colors.grey[300]);
+                          },
+                        ),
+                      ),
+
+                      // overlay for readability
+                      Positioned.fill(
+                        child: Container(color: Colors.black.withOpacity(0.3)),
+                      ),
+
+                      // Category
+                      Positioned(
+                        top: 10,
+                        left: 10,
+                        child:
                             VxBox(
                                   child: Text(
-                                    categoryList[controller
-                                            .currentSelectedCategoryIndex]
-                                        .capitalized,
+                                    news.category.capitalized,
                                     style: AppStyles.regular(
                                       AppColors.white,
                                       size: 12,
@@ -123,91 +139,101 @@ class HomePage extends GetView<HomeController> {
                                 .roundedSM
                                 .make(),
                       ),
-                    ),
-                    Positioned(
-                      top: 10,
-                      right: 10,
-                      child:
-                          VxBox(
+
+                      // Likes
+                      Positioned(
+                        top: 10,
+                        right: 10,
+                        child:
+                            VxBox(
+                                  child: Row(
+                                    children: [
+                                      const Icon(
+                                        Icons.favorite,
+                                        color: AppColors.white,
+                                        size: 14,
+                                      ),
+                                      4.widthBox,
+                                      Text(
+                                        news.likesCount.toString(),
+                                        style: AppStyles.regular(
+                                          AppColors.white,
+                                          size: 12,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                )
+                                .color(Colors.black26)
+                                .padding(
+                                  EdgeInsets.symmetric(
+                                    horizontal: 16,
+                                    vertical: 6,
+                                  ),
+                                )
+                                .roundedSM
+                                .make(),
+                      ),
+
+                      // Title + Date
+                      Positioned(
+                        left: 10,
+                        right: 10,
+                        bottom: 10,
+
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              news.title.allWordsCapitilize(),
+                              style: AppStyles.regular(
+                                AppColors.white,
+                                size: 14,
+                              ),
+                            ),
+                            6.heightBox,
+                            Align(
+                              alignment: Alignment.centerLeft,
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 10,
+                                  vertical: 4,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: Colors.black.withOpacity(0.4),
+                                  borderRadius: BorderRadius.circular(20),
+                                ),
                                 child: Row(
+                                  mainAxisSize:
+                                      MainAxisSize.min, // 🔑 THIS IS IMPORTANT
                                   children: [
                                     const Icon(
-                                      Icons.favorite,
-                                      color: AppColors.white,
+                                      Icons.access_alarm,
                                       size: 14,
+                                      color: AppColors.darkGrey,
                                     ),
-                                    4.widthBox,
+                                    5.widthBox,
                                     Text(
-                                      "255",
-                                      style: AppStyles.regular(
-                                        AppColors.white,
-                                        size: 12,
+                                      DateFormat(
+                                        'dd MMM yyyy',
+                                      ).format(DateTime.parse(news.date)),
+                                      style: TextStyle(
+                                        color: Colors.grey.shade400,
                                       ),
                                     ),
                                   ],
                                 ),
-                              )
-                              .color(Colors.black26)
-                              .padding(
-                                EdgeInsets.symmetric(
-                                  horizontal: 16,
-                                  vertical: 6,
-                                ),
-                              )
-                              .roundedSM
-                              .make(),
-                    ),
-                    Positioned(
-                      left: 10,
-                      right: 10,
-                      bottom: 10,
-
-                      child: Column(
-                        children: [
-                          Text(
-                            'Lorem Ipsum: Why Placeholder Text is Still King in 2026'
-                                .allWordsCapitilize(),
-                            style: AppStyles.regular(AppColors.white),
-                          ),
-                          6.heightBox,
-                          Align(
-                            alignment: Alignment.centerLeft,
-                            child: Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 10,
-                                vertical: 4,
-                              ),
-                              decoration: BoxDecoration(
-                                color: Colors.black.withOpacity(0.4),
-                                borderRadius: BorderRadius.circular(20),
-                              ),
-                              child: Row(
-                                mainAxisSize:
-                                    MainAxisSize.min, // 🔑 THIS IS IMPORTANT
-                                children: [
-                                  const Icon(
-                                    Icons.access_alarm,
-                                    size: 14,
-                                    color: AppColors.darkGrey,
-                                  ),
-                                  5.widthBox,
-                                  Text(
-                                    "20 April 25",
-                                    style: TextStyle(
-                                      color: Colors.grey.shade400,
-                                    ),
-                                  ),
-                                ],
                               ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
-                    ),
-                  ],
-                ).box.roundedSM.clip(Clip.hardEdge).make();
-              },
-            ),
+                    ],
+                  ).box.roundedSM.clip(Clip.hardEdge).make();
+                },
+              );
+            }),
+
             10.heightBox,
 
             // slider indicator dots
@@ -260,19 +286,43 @@ class HomePage extends GetView<HomeController> {
 
             10.heightBox,
 
-            ListView.builder(
-              physics: const NeverScrollableScrollPhysics(),
-              shrinkWrap: true,
-              itemCount: 20,
-              itemBuilder: (BuildContext context, int index) {
-                return GestureDetector(
-                  onTap: () {
-                    controller.navigateToNewsDetails();
-                  },
-                  child: const NewsCard(),
-                );
-              },
-            ),
+            Obx(() {
+              if (controller.newsList.isEmpty) {
+                return const Center(child: CircularProgressIndicator());
+              }
+
+              return controller.swiperNews.isEmpty
+                  ? Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        const Icon(
+                          Icons.article_outlined,
+                          size: 40,
+                          color: Colors.grey,
+                        ),
+                        const SizedBox(height: 10),
+                        const Text(
+                          "No News Found",
+                          style: TextStyle(color: Colors.grey),
+                        ),
+                      ],
+                    )
+                  : ListView.builder(
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      itemCount: controller.swiperNews.length,
+                      itemBuilder: (BuildContext context, int index) {
+                        final news = controller.swiperNews[index];
+
+                        return GestureDetector(
+                          onTap: () {
+                            controller.navigateToNewsDetails(news.id ?? '');
+                          },
+                          child: NewsCard(news: news),
+                        );
+                      },
+                    );
+            }),
           ],
         ),
       ),

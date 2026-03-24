@@ -21,8 +21,8 @@ class AddCategoryController extends GetxController {
   AddCategoryController();
 
   final _obj = ''.obs;
-  set obj(value) => this._obj.value = value;
-  get obj => this._obj.value;
+  set obj(value) => _obj.value = value;
+  String get obj => _obj.value;
 
   Future<void> saveCategoryWithImage() async {
     final String name = categoryNameController.text.trim();

@@ -12,24 +12,36 @@ class ViewAllPage extends GetView<ViewAllController> {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          "Explore",
+          "All News",
           style: AppStyles.semibold(size: 16, AppColors.heartGrey),
         ),
       ),
 
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-        child: ListView.builder(
-          itemCount: 20,
-          itemBuilder: (BuildContext context, int index) {
-            return GestureDetector(
-              onTap: () {
-                controller.navigateToNewsDetails();
-              },
-              child: NewsCard(),
+        child: Obx(() {
+          if (controller.newsList.isEmpty) {
+            return const Center(
+              child: Text(
+                "No News found",
+                style: TextStyle(color: Colors.grey),
+              ),
             );
-          },
-        ),
+          }
+
+          return ListView.builder(
+            itemCount: controller.newsList.length,
+            itemBuilder: (BuildContext context, int index) {
+              final news = controller.newsList[index];
+              return GestureDetector(
+                onTap: () {
+                  controller.navigateToNewsDetails(news.id ?? '');
+                },
+                child: NewsCard(news: news),
+              );
+            },
+          );
+        }),
       ),
     );
   }

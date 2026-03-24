@@ -1,7 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
-import 'package:new_app/controller/dashboard_controller.dart';
 import 'package:new_app/res/constants/constants.dart';
 import 'package:new_app/res/routes/route_name.dart';
 import 'package:velocity_x/velocity_x.dart';

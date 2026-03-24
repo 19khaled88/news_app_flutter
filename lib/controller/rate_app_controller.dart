@@ -1,5 +1,4 @@
 import 'package:get/get.dart';
-import 'package:new_app/res/routes/route_name.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class RateAppController extends GetxController {
@@ -16,8 +15,8 @@ class RateAppController extends GetxController {
   }
 
   final _obj = ''.obs;
-  set obj(value) => this._obj.value = value;
-  get obj => this._obj.value;
+  set obj(value) => _obj.value = value;
+  String get obj => _obj.value;
 
   Future<void> submitRating() async {
     if (rating.value == 0) {

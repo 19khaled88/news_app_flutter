@@ -6,8 +6,8 @@ class PrivacyPolicyController extends GetxController {
   PrivacyPolicyController();
 
   final _obj = ''.obs;
-  set obj(value) => this._obj.value = value;
-  get obj => this._obj.value;
+  set obj(value) => _obj.value = value;
+  String get obj => _obj.value;
 
   // method if you wanted to track if the user scrolled to the bottom 
   void onPolicyAccepted(){

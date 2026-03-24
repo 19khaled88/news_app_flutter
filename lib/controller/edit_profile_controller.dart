@@ -87,8 +87,8 @@ class EditProfileController extends GetxController {
   }
 
   final _obj = ''.obs;
-  set obj(value) => this._obj.value = value;
-  get obj => this._obj.value;
+  set obj(value) => _obj.value = value;
+  String get obj => _obj.value;
 
   @override
   void onInit() {

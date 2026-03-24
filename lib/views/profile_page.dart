@@ -57,8 +57,9 @@ class ProfilePage extends GetView<ProfileController> {
             children: [
               // Dynamic user section
               Obx(() {
-                if (controller.isLoading.value)
+                if (controller.isLoading.value) {
                   return CircularProgressIndicator().centered();
+                }
                 final user = controller.user.value;
 
                 String name = controller.userData['name'] ?? "No Name";
